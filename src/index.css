@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*{font-family:ui-sans-system,Inter,sans-serif}
+.mono{font-family:ui-monospace,monospace}
