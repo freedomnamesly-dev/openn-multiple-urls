@@ -20,8 +20,7 @@ function clean(s:string){let t=s.trim(); if(!t) return ""; t=t.replace(/[​-‌
 function normalize(input:string){const tr=input.trim(); if(!tr) return tr; if(/^https?:\/\//i.test(tr)) return tr; if(tr.includes(".") && !tr.includes(" ")) return "https://"+tr; return tr;}
 function validateUrl(url:string){try{const u=new URL(url); if(u.protocol!=="http:" && u.protocol!=="https:") return {valid:false, norm:url}; return {valid:true, norm:url};}catch{return {valid:false, norm:url};}}
 function getDomain(url:string){try{return new URL(url).hostname.replace(/^www\./,"");}catch{return "";}}
-function parseTokens(raw:string){if(!raw.trim()) return []; const tokens:string[]=[]; for(const line of raw.split(/[
-]+/)){for(const cp of line.split(",")){for(const w of cp.split(/[\s	]+/)){if(w.trim()) tokens.push(w.trim());}}} return tokens;}
+function parseTokens(raw:string){if(!raw.trim()) return []; const tokens:string[]=[]; for(const line of raw.split(/[\r\n]+/)){for(const cp of line.split(",")){for(const w of cp.split(/[\s\t]+/)){if(w.trim()) tokens.push(w.trim());}}} return tokens;}
 type Item = {id:string; normalized:string; valid:boolean; domain:string;};
 
 export default function App(){
