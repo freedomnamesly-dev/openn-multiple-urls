@@ -1,1 +1,1 @@
-# Open Multiple URLs Full\n24 languages, intermediate 500ms, popup guide, blog, privacy, terms.\n\nnpm install\nnpm run dev\nnpm run build\n
+
